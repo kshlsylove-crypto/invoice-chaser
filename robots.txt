@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kshlsylove-crypto.github.io/invoice-chaser/sitemap.xml
