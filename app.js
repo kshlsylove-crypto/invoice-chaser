@@ -3,8 +3,8 @@
   'use strict';
   var KEY = 'invoice-chaser:v1';
   var PREF = 'invoice-chaser:prefs';
-  // Set to the Gumroad (or other) product URL when the Pro pack is live.
-  var PRO_URL = '';
+  // Gumroad product URL for the Invoice Chaser Pro Pack ($9). Leave empty to show "Coming soon".
+  var PRO_URL = 'https://kshlsylove.gumroad.com/l/invoice-chaser-pro';
 
   var $ = function (id) { return document.getElementById(id); };
   var state = load(KEY, []);
@@ -185,7 +185,7 @@
   function setDefaults() { var t = today(); $('f-issue').value = iso(t); var d = new Date(t); d.setDate(d.getDate() + 14); $('f-due').value = iso(d); }
 
   $('r-me').value = prefs.me || ''; $('r-pay').value = prefs.pay || '';
-  if (PRO_URL) { var a = $('pro-link'); a.href = PRO_URL; a.textContent = 'Get the Pro pack'; a.removeAttribute('aria-disabled'); a.rel = 'noopener'; }
+  if (PRO_URL) { var a = $('pro-link'); a.href = PRO_URL; a.textContent = 'Get the Pro pack — $9'; a.target = '_blank'; a.removeAttribute('aria-disabled'); a.rel = 'noopener noreferrer'; }
   setDefaults();
   render();
 })();
