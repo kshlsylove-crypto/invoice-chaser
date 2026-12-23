@@ -71,6 +71,7 @@
       'footer.home': 'Normiv official website ↗',
       'footer.disclaimer': 'Not legal or financial advice. Data is stored only in this browser (localStorage); clearing browser data deletes it.',
       'import.done': '{n} invoice(s) imported.',
+      'email.mePlaceholder': '[Your name]',
       'email.hi': 'Hi {client},\n\n',
       'email.payLine': '\n\nYou can pay here: {pay}',
       'email.friendly.subjectSoon': 'Upcoming: invoice {no} ({amt})',
@@ -148,9 +149,10 @@
       'footer.home': '노르미브(Normiv) 공식 홈페이지 ↗',
       'footer.disclaimer': '법률·재무 자문이 아닙니다. 데이터는 이 브라우저(localStorage)에만 저장되며, 브라우저 데이터를 지우면 함께 삭제됩니다.',
       'import.done': '{n}건의 인보이스를 가져왔습니다.',
+      'email.mePlaceholder': '[이름]',
       'email.hi': '{client}님, 안녕하세요.\n\n',
       'email.payLine': '\n\n입금처: {pay}',
-      'email.friendly.subjectSoon': '안내: 인보이스 {no} ({amt}) 지급 기한 예정',
+      'email.friendly.subjectSoon': '안내: 인보이스 {no} ({amt}) 지급 기한 안내',
       'email.friendly.subject': '부드러운 독촉: 인보이스 {no} ({amt})',
       'email.friendly.bodySoon': '인보이스 {no} ({amt})의 지급 기한이 {due}로 다가와 간단히 안내드립니다.',
       'email.friendly.body': '잘 지내고 계시길 바랍니다. 인보이스 {no} ({amt})의 지급 기한({due})이 지나 확인차 연락드립니다. 혹시 누락되신 것은 아닌지 여쭙습니다.',
@@ -264,7 +266,7 @@
   function buildEmail() {
     var inv = state.filter(function (i) { return i.id === selected; })[0];
     if (!inv) return closeReminder();
-    var me = $('r-me').value.trim() || '[Your name]';
+    var me = $('r-me').value.trim() || t('email.mePlaceholder');
     var pay = $('r-pay').value.trim();
     var d = daysOverdue(inv), amt = fmt(inv.amount, inv.cur), due = niceDate(inv.due);
     var tn = toneFor(inv), subj, body;
