@@ -3,88 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Invoice Chaser — track unpaid invoices &amp; write payment reminders</title>
-<meta name="description" content="Free, private tool for freelancers: track unpaid invoices, see what is overdue, and generate polite-to-firm payment reminder emails in one click. No signup, data stays in your browser.">
+<title>Normiv · Invoice Chaser — track unpaid invoices &amp; write payment reminders</title>
+<meta name="description" content="Free, private invoice reminder tool by Normiv: track unpaid invoices, see what is overdue, and generate polite-to-firm payment reminder emails in one click. No signup, data stays in your browser. English · 한국어.">
 <link rel="canonical" href="https://kshlsylove-crypto.github.io/invoice-chaser/">
+<meta name="theme-color" content="#00645E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Invoice Chaser — track unpaid invoices &amp; write payment reminders">
+<meta property="og:site_name" content="Normiv · Invoice Chaser">
+<meta property="og:title" content="Normiv · Invoice Chaser — track unpaid invoices &amp; write payment reminders">
 <meta property="og:description" content="Free, private tool for freelancers: see what is overdue and generate polite-to-firm payment reminder emails in one click.">
 <meta property="og:url" content="https://kshlsylove-crypto.github.io/invoice-chaser/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313223f'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23fff' font-family='Arial' font-weight='700'%3E$%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="https://kshlsylove-crypto.github.io/invoice-chaser/normiv-logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Normiv · Invoice Chaser — track unpaid invoices &amp; write payment reminders">
+<meta name="twitter:description" content="Free, private tool for freelancers: see what is overdue and generate polite-to-firm payment reminder emails in one click.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="normiv-logo.png">
+<link rel="apple-touch-icon" href="normiv-logo.png">
 <link rel="stylesheet" href="app.css">
 </head>
-<body>
+<body id="top">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
 <header class="top">
-  <div class="wrap">
-    <h1>Invoice Chaser</h1>
-    <p class="sub">Track unpaid invoices. Get paid faster. No signup — your data never leaves this browser.</p>
+  <div class="wrap top-inner">
+    <div class="brand">
+      <img class="brand-logo" src="normiv-logo.png" alt="Normiv N logo" width="46" height="46">
+      <div class="brand-text">
+        <h1 class="brand-title"><span class="brand-normiv">Normiv</span><span class="brand-dot" aria-hidden="true">·</span><span class="brand-tool">Invoice Chaser</span></h1>
+        <p class="sub" data-i18n="header.sub">Track unpaid invoices. Get paid faster. No signup — your data never leaves this browser.</p>
+      </div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main">
   <section class="stats" id="stats" aria-live="polite"></section>
 
   <section class="card">
-    <h2>Add invoice</h2>
+    <h2 class="card-title" data-i18n="form.title">Add invoice</h2>
     <form id="inv-form" class="grid" autocomplete="off">
-      <label>Client name<input id="f-client" required maxlength="80"></label>
-      <label>Invoice #<input id="f-no" required maxlength="30"></label>
-      <label>Amount<input id="f-amount" required inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?"></label>
-      <label>Currency
+      <label><span data-i18n="form.client">Client name</span><input id="f-client" required maxlength="80"></label>
+      <label><span data-i18n="form.no">Invoice #</span><input id="f-no" required maxlength="30"></label>
+      <label><span data-i18n="form.amount">Amount</span><input id="f-amount" required inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?"></label>
+      <label><span data-i18n="form.cur">Currency</span>
         <select id="f-cur"><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>KRW</option><option>JPY</option></select>
       </label>
-      <label>Issue date<input id="f-issue" type="date" required></label>
-      <label>Due date<input id="f-due" type="date" required></label>
-      <button type="submit" class="primary">Add</button>
+      <label><span data-i18n="form.issue">Issue date</span><input id="f-issue" type="date" required></label>
+      <label><span data-i18n="form.due">Due date</span><input id="f-due" type="date" required></label>
+      <button type="submit" class="primary" data-i18n="form.add">Add</button>
     </form>
   </section>
 
   <section class="card">
     <div class="row-between">
-      <h2>Invoices</h2>
+      <h2 class="card-title" data-i18n="list.title">Invoices</h2>
       <div class="actions">
-        <button type="button" id="btn-csv">Export CSV</button>
-        <label class="file-btn">Import CSV<input type="file" id="file-csv" accept=".csv,text/csv" hidden></label>
+        <button type="button" id="btn-csv" data-i18n="list.export">Export CSV</button>
+        <label class="file-btn"><span data-i18n="list.import">Import CSV</span><input type="file" id="file-csv" accept=".csv,text/csv" hidden></label>
       </div>
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Client</th><th>Invoice</th><th class="num">Amount</th><th>Due</th><th>Status</th><th></th></tr></thead>
+        <thead><tr>
+          <th data-i18n="th.client">Client</th>
+          <th data-i18n="th.invoice">Invoice</th>
+          <th class="num" data-i18n="th.amount">Amount</th>
+          <th data-i18n="th.due">Due</th>
+          <th data-i18n="th.status">Status</th>
+          <th><span class="sr-only" data-i18n="th.actions">Actions</span></th>
+        </tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <p id="empty" class="muted">No invoices yet. Add your first one above.</p>
+    <p id="empty" class="muted" data-i18n="list.empty">No invoices yet. Add your first one above.</p>
   </section>
 
-  <section class="card" id="reminder-card" hidden>
-    <h2>Payment reminder</h2>
+  <section class="card reminder" id="reminder-card" hidden>
+    <h2 class="card-title" data-i18n="rem.title">Payment reminder</h2>
     <div class="grid">
-      <label>Your name<input id="r-me" maxlength="80"></label>
-      <label>Payment details (shown in email)<input id="r-pay" maxlength="200" placeholder="e.g. PayPal / Wise / bank transfer link"></label>
-      <label>Tone
-        <select id="r-tone"><option value="auto">Auto (by days overdue)</option><option value="friendly">Friendly</option><option value="firm">Firm</option><option value="final">Final notice</option></select>
+      <label><span data-i18n="rem.me">Your name</span><input id="r-me" maxlength="80"></label>
+      <label><span data-i18n="rem.pay">Payment details (shown in email)</span><input id="r-pay" maxlength="200" placeholder="e.g. PayPal / Wise / bank transfer link" data-i18n-placeholder="rem.payPh"></label>
+      <label><span data-i18n="rem.tone">Tone</span>
+        <select id="r-tone">
+          <option value="auto" data-i18n="tone.auto">Auto (by days overdue)</option>
+          <option value="friendly" data-i18n="tone.friendly">Friendly</option>
+          <option value="firm" data-i18n="tone.firm">Firm</option>
+          <option value="final" data-i18n="tone.final">Final notice</option>
+        </select>
       </label>
     </div>
-    <label>Subject<input id="r-subject" readonly></label>
-    <label>Email<textarea id="r-body" rows="11" readonly></textarea></label>
+    <label><span data-i18n="rem.subject">Subject</span><input id="r-subject" readonly></label>
+    <label><span data-i18n="rem.body">Email</span><textarea id="r-body" rows="11" readonly></textarea></label>
     <div class="actions">
-      <button type="button" class="primary" id="btn-copy">Copy email</button>
-      <button type="button" id="btn-sent">Mark reminder sent</button>
+      <button type="button" class="primary" id="btn-copy" data-i18n="rem.copy">Copy email</button>
+      <button type="button" id="btn-sent" data-i18n="rem.sent">Mark reminder sent</button>
     </div>
     <p id="copy-msg" class="muted" aria-live="polite"></p>
   </section>
 
   <section class="card pro">
-    <h2>Invoice Chaser Pro pack</h2>
-    <p>12 ready-to-send reminder emails in 4 sequences (pre-due nudge → final notice), 6 late-fee contract clauses, a timing cheat sheet, and a printable invoice template.</p>
-    <p class="muted small">Instant download · $9 one-time · ZIP (Markdown + HTML)</p>
-    <a id="pro-link" class="primary btn" href="https://kshlsylove.gumroad.com/l/invoice-chaser-pro" target="_blank" rel="noopener noreferrer">Get the Pro pack — $9</a>
+    <p class="eyebrow">Normiv · Pro pack</p>
+    <h2 class="card-title" data-i18n="pro.title">Invoice Chaser Pro pack</h2>
+    <p data-i18n="pro.desc">12 ready-to-send reminder emails in 4 sequences (pre-due nudge → final notice), 6 late-fee contract clauses, a timing cheat sheet, and a printable invoice template.</p>
+    <p class="muted small" data-i18n="pro.meta">Instant download · $9 one-time · ZIP (Markdown + HTML)</p>
+    <a id="pro-link" class="primary btn" href="https://kshlsylove.gumroad.com/l/invoice-chaser-pro" target="_blank" rel="noopener noreferrer" data-i18n="pro.cta">Get the Pro pack — $9</a>
   </section>
 </main>
 
-<footer class="wrap muted small">
-  <p>Not legal or financial advice. Data is stored only in this browser (localStorage); clearing browser data deletes it.</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="normiv-logo.png" alt="" width="22" height="22">
+        <span>Normiv · 노르미브</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://kshlsylove-crypto.github.io/normiv/" target="_blank" rel="noopener noreferrer" data-i18n="footer.home">Normiv official website ↗</a>
+        <span class="footer-copy">© 2026 Normiv</span>
+      </div>
+    </div>
+    <p class="muted small" data-i18n="footer.disclaimer">Not legal or financial advice. Data is stored only in this browser (localStorage); clearing browser data deletes it.</p>
+  </div>
 </footer>
+
 <script src="app.js"></script>
 </body>
 </html>
