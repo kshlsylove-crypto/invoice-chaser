@@ -3,7 +3,7 @@
 Free, private web tool for freelancers: track unpaid invoices, see what is overdue, and generate polite-to-firm payment reminder emails in one click. Part of the **Normiv (노르미브)** toolset.
 
 **Use it:** https://kshlsylove-crypto.github.io/invoice-chaser/
-**Normiv:** https://kshlsylove-crypto.github.io/normiv/
+**Normiv:** https://normiv.pages.dev/
 
 - Bilingual UI: English (default) · 한국어 — use the `EN | KO` switch in the header
 - No signup, no server, no tracking — data stays in your browser (localStorage)
